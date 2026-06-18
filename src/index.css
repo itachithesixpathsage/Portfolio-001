@@ -1,0 +1,114 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+@layer base {
+  :root {
+    --background: 240 10% 2%; /* Deep Black */
+    --foreground: 0 0% 92%; /* Slightly softer white */
+    --card: 240 10% 3%;
+    --card-foreground: 0 0% 92%;
+    --popover: 240 10% 2%;
+    --popover-foreground: 0 0% 92%;
+    --primary: 212 100% 65%; /* Keeping the signature blue */
+    --primary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 240 6% 7%; /* Darkened secondary */
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 6% 7%;
+    --muted-foreground: 240 5% 45%;
+    --accent: 240 6% 7%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 8% 8%; /* Subtler, darker borders */
+    --input: 240 8% 8%;
+    --ring: 212 100% 65%;
+    --radius: 0rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased selection:bg-primary/30 selection:text-primary;
+  }
+}
+
+.grid-background {
+  background-size: 20px 20px;
+  background-image: 
+    linear-gradient(to right, rgba(255,255,255,0.015) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255,255,255,0.015) 1px, transparent 1px);
+}
+
+.aerospace-ui-glow {
+  text-shadow: 0 0 15px rgba(79, 166, 255, 0.4);
+}
+
+.scanline {
+  width: 100%;
+  height: 2px;
+  background: rgba(79, 166, 255, 0.03);
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  animation: scanline 12s linear infinite;
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(1000%); }
+}
+
+/* Custom Utilities */
+.text-metadata {
+  @apply font-mono text-[10px] uppercase tracking-[0.15em] text-primary/70;
+}
+
+.label-tech {
+  @apply font-mono text-[11px] text-primary/80 uppercase tracking-[0.12em] mb-1;
+}
+
+.text-body-technical {
+  @apply text-sm leading-relaxed text-muted-foreground/90;
+}
+
+.border-panel {
+  @apply border border-border bg-black/60 backdrop-blur-md;
+}
+
+.dashed-divider {
+  @apply border-b border-dashed border-border/40;
+}
